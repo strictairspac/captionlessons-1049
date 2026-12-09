@@ -1,0 +1,16 @@
+{
+  "command": "assess_clip",
+  "expected_generation": 1,
+  "payload": {
+    "evidence": "E-088",
+    "source": "CHECK-088",
+    "learner": "demo-viewer",
+    "lesson": "CP-SPOT-1",
+    "lesson_revision": 3,
+    "asset": "语速片·河岸",
+    "rubric_revision": "QC-2",
+    "day": 50,
+    "checks": 24,
+    "errors": 2
+  }
+}
