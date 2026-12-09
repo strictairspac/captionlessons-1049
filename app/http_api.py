@@ -72,11 +72,13 @@ class Handler(BaseHTTPRequestHandler):
 
 class LimitedServer(ThreadingHTTPServer):
     daemon_threads = True
-    request_queue_size = 32
+    request_queue_size = 64
 
     def __init__(self, address, handler):
         from threading import BoundedSemaphore
-        self.slots = BoundedSemaphore(24)
+        # The readback acceptance wave runs 32 concurrent reads; leave headroom
+        # for health checks and the other role endpoints.
+        self.slots = BoundedSemaphore(64)
         super().__init__(address, handler)
 
     def process_request(self, request, address):

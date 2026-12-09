@@ -51,6 +51,14 @@ def command_handler(args, service, actor):
         return {"events": service.events(actor, args.after)}
     if command == "measurements":
         return service.measurements(actor, args.generation)
+    if command in {"readback", "rework"}:
+        params = {} if args.input is None else input_file(args.input)
+        return getattr(service, command)(actor, params)
+    if command == "replay":
+        return service.replay(actor, input_file(args.input), args.key)
+    if command == "bench":
+        from app.bench import run_benchmark
+        return run_benchmark(records=args.records, workers=args.workers)
     body = input_file(args.input)
     if command == "search":
         return service.search(actor, body, args.observe)

@@ -1,0 +1,425 @@
+{
+  "batch_key": "examples-replay-story",
+  "records": [
+    {
+      "type": "batch_report",
+      "batch_id": "BATCH-SEARCH-1",
+      "courses": [
+        "RW-01",
+        "RW-02",
+        "RW-03",
+        "RW-04",
+        "RW-05",
+        "RW-06",
+        "RW-07",
+        "RW-08",
+        "RW-09",
+        "RW-10"
+      ],
+      "reported_completed": 10,
+      "note": "整批视图上报十门课全部完成，逐课回执只有 RW-01"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "BATCH-SEARCH-1",
+      "actor": "coach-morning",
+      "courses": [
+        "RW-01",
+        "RW-02",
+        "RW-03",
+        "RW-04",
+        "RW-05",
+        "RW-06",
+        "RW-07",
+        "RW-08",
+        "RW-09",
+        "RW-10"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "BATCH-SEARCH-1",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-STORY-01"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-00",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-00",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-00"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-01",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-01",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-01"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-02",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-02",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-02"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-03",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-03",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-03"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-04",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-04",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-04"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-05",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-05",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-05"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-06",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-06",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-06"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-07",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-07",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-07"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-01-08",
+      "courses": [
+        "RW-01"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-01-08",
+      "course_id": "RW-01",
+      "event": "completed",
+      "receipt_id": "RCP-RW-01-08"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-00",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-02-00",
+      "course_id": "RW-02",
+      "event": "completed",
+      "receipt_id": "RCP-RW-02-00"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-01",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-02-01",
+      "course_id": "RW-02",
+      "event": "completed",
+      "receipt_id": "RCP-RW-02-01"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-02",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-02-02",
+      "course_id": "RW-02",
+      "event": "completed",
+      "receipt_id": "RCP-RW-02-02"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-03",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-04",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-05",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-06",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-07",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-02-08",
+      "courses": [
+        "RW-02"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-00",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-03-00",
+      "course_id": "RW-03",
+      "event": "completed",
+      "receipt_id": "RCP-RW-03-00"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-01",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-03-01",
+      "course_id": "RW-03",
+      "event": "completed",
+      "receipt_id": "RCP-RW-03-01"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-02",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-03-02",
+      "course_id": "RW-03",
+      "event": "completed",
+      "receipt_id": "RCP-RW-03-02"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-03",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "receipt",
+      "exposure_id": "EXP-RW-03-03",
+      "course_id": "RW-03",
+      "event": "completed",
+      "receipt_id": "RCP-RW-03-03"
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-04",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-05",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-06",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-07",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-08",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-09",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-10",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-11",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-12",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-13",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-14",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-15",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-16",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-17",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-03-18",
+      "courses": [
+        "RW-03"
+      ]
+    },
+    {
+      "type": "exposure",
+      "exposure_id": "EXP-RW-09-00",
+      "courses": [
+        "RW-09"
+      ]
+    }
+  ]
+}

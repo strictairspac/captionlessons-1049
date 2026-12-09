@@ -49,6 +49,35 @@ docker compose up --build -d
 默认 Compose 端口为 19816，健康检查为 `/healthz`。本地可运行 `python3 -m app serve --seed`。
 可用接口见 [HTTP 字段](docs/http.md)，上线与回滚规则见 [变更发布](docs/releases.md)。
 
+## 逐课完成回读与返工排序
+
+辅导员从曝光和完成回执排出要返工的字幕课。一次搜索带出的十门课落在同一条曝光批次里，
+整批视图可能上报“全部完成”，但逐课原始完成回执往往只有一成。新的回读链路只认真实的
+`impressions.ids` 与 `responses`（`event=completed`），按发布代次给出每门课的
+曝光数、完成数和完成率，并与原始回执逐行对账：
+
+```sh
+export CATALOG_DB=data/example.sqlite3
+python3 -m app seed
+python3 -m app replay examples/replay.json --key sample-replay
+python3 -m app --actor coach-lin --role viewer readback examples/readback.json
+python3 -m app --actor coach-lin --role viewer rework examples/rework.json
+```
+
+- 回读固定一个发布代次：发布切换与并发回读同时发生时，每个回读只看到同一代次的完整逐课计数；
+  发布失败（CAS 不符、预检不过、修订不存在）整体回滚，旧代次计数不变。
+- 同一批曝光分块查回后按印象粒度相加合并，各课完成率与一次全量回读完全一致
+  （`readback --chunk_size` 对应 HTTP `?chunk_size=`）。
+- 返工排序用向全局完成率先验收缩的比率和 Wilson 下界，并把曝光数低于 `min_exposures`
+  （默认 5）的课移入 `watch` 观察区：只有一两次未完成的小样本课不会排到返工队首。
+- 回放同一批回执（相同 `batch_key` 或相同幂等键）不重复计数；同键不同内容报冲突。
+- 性能验收：`python3 -m app bench` 回放 5,000 条记录后并发 32 个回读，
+  要求 p95 ≤ 250 毫秒、峰值 RSS ≤ 256 MiB，并自检对账、分块一致、重试去重与排序结论。
+  计数投影由 `course_counts` 上的事务触发器维护，回读热路径是按代次的主键范围扫描。
+
+对应测试：`tests/test_completion.py`（21 个用例，含 5,000 条 / 32 并发 / 阈值与
+发布切换并发一致性、失败保留旧版、重试幂等、HTTP 与 CLI 端到端）。
+
 ## 目录结构
 
 ```text
@@ -66,13 +95,16 @@ app/                  Python 应用入口、命令和 HTTP 服务
   mutations.py        在同一事务内执行领域操作和重新发布
   feedback.py        曝光与反馈登记
   journal.py         幂等回执和审计事件
+  completion.py      逐课曝光/完成回读、分块合并、小样本返工排序与 5000 条场景
+  bench.py           5,000 条回放 + 32 并发回读的 p95/内存验收基准
   domain/            本业务查询、写入规则与演示数据
     contracts.py    项目约定、演示数据和可用操作
     engine.py       在线检索、推荐或答案选择
     workflow.py     业务变更校验及生成记录变更
     mastery.py       查询和写入共用的业务规则
 tests/               unittest 业务规则、并发、发布与端到端测试
-examples/            正常查询、异常查询和上线操作 JSON
+  test_completion.py 逐课回读、返工排序、回放幂等、代次一致性与性能阈值
+examples/            正常查询、异常查询、上线操作、回读参数与回放批次 JSON
 docs/                HTTP 合约和发布运行说明
 Dockerfile           固定到 Python 3.11.2 的基础镜像
 compose.yaml         API 服务和 SQLite 命名卷

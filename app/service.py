@@ -1,4 +1,4 @@
-from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases
+from app import completion, deltas, feedback, inventory, journal, observability, policies, release_checks, releases
 from app.access import Actor
 from app.db import Store
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
@@ -13,6 +13,8 @@ class CatalogService:
     def __init__(self, database):
         self.store = Store(database)
         self.store.initialize()
+        with self.store.transaction(write=True) as db:
+            completion.ensure_projection(db)
 
     def seed(self):
         with self.store.transaction(write=True) as db:
@@ -75,6 +77,37 @@ class CatalogService:
         actor.require("feedback")
         with self.store.transaction(write=True) as db:
             return feedback.record(db, actor.name, payload)
+
+    def readback(self, actor, params=None):
+        actor.require("search")
+        with self.store.transaction() as db:
+            return completion.readback_view(db, params)
+
+    def rework(self, actor, params=None):
+        actor.require("search")
+        with self.store.transaction() as db:
+            return completion.rework_report(db, params)
+
+    def replay(self, actor, payload, key):
+        actor.require("edit")
+        body = object_value(payload)
+        records = body.get("records")
+        with self.store.transaction(write=True) as db:
+            def apply():
+                result = completion.replay_records(
+                    db, actor.name, records,
+                    batch_key=body.get("batch_key"), generation=body.get("generation"))
+                current = releases.active(db)
+                journal.append(db, actor.name, "replay",
+                               current["generation"] if current else None,
+                               {"batch_key": result.get("batch_key"),
+                                "applied_exposures": result["applied_exposures"],
+                                "applied_receipts": result["applied_receipts"],
+                                "duplicate_receipts": result["duplicate_receipts"],
+                                "replayed": result["replayed"]})
+                return result
+
+            return journal.once(db, actor.name, key, "replay", body, apply)
 
     def edit(self, actor, action, body, key):
         actor.require("publish" if action in {"publish", "rollback"} else

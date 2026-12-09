@@ -43,6 +43,22 @@ def query_integer(query, field, default=None, optional=False):
     return int(raw)
 
 
+def query_optional_integer(query, field):
+    raw = query.get(field)
+    if raw is None:
+        return None
+    return query_integer(query, field)
+
+
+def readback_params(query):
+    params = {}
+    for field in ("generation", "chunk_size", "min_exposures", "limit"):
+        value = query_optional_integer(query, field)
+        if value is not None:
+            params[field] = value
+    return params
+
+
 def dispatch_get(service, actor, path, query):
     if path == "/v1/profile":
         return service.profile()
@@ -55,6 +71,10 @@ def dispatch_get(service, actor, path, query):
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
         return service.measurements(actor, query_integer(query, "generation"))
+    if path in {"/v1/readback", "/v1/course-readback", "/v1/completion"}:
+        return service.readback(actor, readback_params(query))
+    if path in {"/v1/rework", "/v1/rework-queue", "/v1/courses/rework"}:
+        return service.rework(actor, readback_params(query))
     raise Missing("No such endpoint")
 
 
@@ -65,6 +85,8 @@ def dispatch_post(service, actor, path, payload, key):
         return service.preview(actor, payload)
     if path == "/v1/feedback":
         return service.add_feedback(actor, payload)
+    if path in {"/v1/replay", "/v1/replay-batch"}:
+        return service.replay(actor, payload, key)
     commands = {"ingest", "stage", "publish", "rollback", "operate"}
     prefix = "/v1/"
     if path.startswith(prefix) and path[len(prefix):] in commands:

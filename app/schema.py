@@ -1,4 +1,4 @@
-VERSION = 1
+VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -78,5 +78,35 @@ CREATE TABLE IF NOT EXISTS responses (
 );
 CREATE INDEX IF NOT EXISTS changes_by_document ON changes(document_id, change_no DESC);
 CREATE INDEX IF NOT EXISTS impression_actor ON impressions(actor, generation);
+CREATE INDEX IF NOT EXISTS impressions_generation_id ON impressions(generation, id);
 CREATE INDEX IF NOT EXISTS journal_generation ON journal(generation, event DESC);
+CREATE INDEX IF NOT EXISTS responses_event ON responses(event);
+CREATE TABLE IF NOT EXISTS replay_batches (
+    batch_key TEXT PRIMARY KEY,
+    fingerprint TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    generation INTEGER NOT NULL,
+    record_count INTEGER NOT NULL,
+    result TEXT NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS batch_reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    batch_id TEXT NOT NULL,
+    generation INTEGER NOT NULL,
+    actor TEXT NOT NULL,
+    reported_completed INTEGER,
+    courses TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(batch_id, generation)
+);
+CREATE TABLE IF NOT EXISTS course_counts (
+    generation INTEGER NOT NULL,
+    course_id TEXT NOT NULL,
+    exposures INTEGER NOT NULL DEFAULT 0 CHECK(exposures >= 0),
+    completions INTEGER NOT NULL DEFAULT 0 CHECK(completions >= 0),
+    PRIMARY KEY (generation, course_id)
+);
+CREATE INDEX IF NOT EXISTS batch_reports_generation ON batch_reports(generation, batch_id);
 """

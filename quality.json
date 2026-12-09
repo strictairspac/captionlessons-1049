@@ -118,6 +118,43 @@
         "tests/test_domain.py::CaptionTests.test_cycle_fails_preflight_instead_of_recursing_indefinitely",
         "tests/test_domain.py::CaptionTests.test_scope_reports_unknown_label_without_guessing"
       ]
+    },
+    {
+      "name": "逐课完成回读与返工排序",
+      "paths": [
+        "app/completion.py",
+        "app/bench.py",
+        "app/service.py",
+        "app/protocol.py",
+        "app/cli.py",
+        "app/cli_args.py",
+        "app/schema.py",
+        "app/http_api.py",
+        "examples/replay.json",
+        "examples/readback.json",
+        "examples/rework.json"
+      ],
+      "tests": [
+        "tests/test_completion.py::CompletionReadbackTests.test_readback_gives_counts_rate_and_ties_to_raw_receipts",
+        "tests/test_completion.py::CompletionReadbackTests.test_batch_claim_of_all_complete_does_not_inflate_per_course_counts",
+        "tests/test_completion.py::CompletionReadbackTests.test_chunked_readback_of_same_batch_is_identical",
+        "tests/test_completion.py::CompletionReadbackTests.test_pure_chunk_merge_is_additive_and_rate_is_global",
+        "tests/test_completion.py::CompletionReadbackTests.test_small_sample_course_cannot_top_rework_queue",
+        "tests/test_completion.py::CompletionReadbackTests.test_ranking_prefers_evidenced_failure_over_one_miss",
+        "tests/test_completion.py::ReplayIdempotencyTests.test_same_batch_key_retried_with_new_request_key_counts_once",
+        "tests/test_completion.py::ReplayIdempotencyTests.test_same_idempotency_key_concurrent_retries_share_one_audit_event",
+        "tests/test_completion.py::ReplayIdempotencyTests.test_concurrent_same_batch_key_distinct_keys_never_double_count",
+        "tests/test_completion.py::ReplayIdempotencyTests.test_batch_key_reuse_with_different_content_conflicts",
+        "tests/test_completion.py::ReplayIdempotencyTests.test_invalid_receipt_rolls_the_whole_batch_back",
+        "tests/test_completion.py::GenerationConsistencyTests.test_concurrent_publish_and_readback_see_one_complete_generation",
+        "tests/test_completion.py::GenerationConsistencyTests.test_failed_publish_keeps_old_generation_counts",
+        "tests/test_completion.py::PerformanceAndBenchmarkTests.test_acceptance_benchmark_5000_records_32_readbacks",
+        "tests/test_completion.py::PerformanceAndBenchmarkTests.test_scenario_generator_matches_spec_shape",
+        "tests/test_completion.py::HttpCompletionTests.test_readback_rework_and_replay_endpoints_and_roles",
+        "tests/test_completion.py::HttpCompletionTests.test_32_concurrent_http_readbacks_all_succeed",
+        "tests/test_completion.py::CliCompletionTests.test_cli_replay_readback_and_rework",
+        "tests/test_completion.py::CliCompletionTests.test_cli_bench_command_meets_acceptance_gates"
+      ]
     }
   ],
   "pitfalls": [
